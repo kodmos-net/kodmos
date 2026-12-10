@@ -31,6 +31,7 @@
     if (!el) return;
     var x = el.getAttribute("data-k") || el.getAttribute("aria-label") || (el.innerText || el.value || "").replace(/\s+/g, " ").trim();
     if (!x) { var img = el.querySelector("img[alt]"); x = img ? img.alt : el.tagName.toLowerCase(); }
+    if (x.length > 40) { var hd = el.querySelector("h1,h2,h3,h4,strong,b"); if (hd && hd.innerText.trim()) x = hd.innerText.replace(/\s+/g, " ").trim(); }
     x = x.slice(0, 60);
     var href = el.getAttribute("href");
     if (href && href !== "#") x += " → " + href.replace(/^https?:\/\//, "").slice(0, 60);
