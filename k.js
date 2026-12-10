@@ -1,7 +1,7 @@
 /* Kodmos: своя статистика. Номер посетителя общий для всех *.kodmos.net, IP не храним. */
 (function () {
   var E = "https://kd.botstg.space/e", L = location;
-  if (!/(^|\.)kodmos\.net$/.test(L.hostname) || / Claude\//.test(navigator.userAgent)) return;
+  if (!/(^|\.)kodmos\.net$/.test(L.hostname) || / Claude\//.test(navigator.userAgent) || navigator.webdriver) return;
   var m = document.cookie.match(/(?:^|; )kid=([a-z0-9]+)/), u = m && m[1];
   if (!u) { u = ""; for (var i = 0; i < 20; i++) u += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.random() * 36 | 0]; }
   document.cookie = "kid=" + u + ";domain=.kodmos.net;path=/;max-age=63072000;samesite=lax;secure";
@@ -12,6 +12,9 @@
   }
   var z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   send({ t: "view", r: document.referrer, z: z, l: navigator.language, w: screen.width + "x" + screen.height });
+  var acted = false;
+  function act(e) { if (acted || !e.isTrusted) return; acted = true; send({ t: "act" }); }
+  ["pointerdown", "touchstart", "wheel", "keydown", "mousemove"].forEach(function (n) { addEventListener(n, act, { passive: true, capture: true }); });
   var since = Date.now(), depth = 0;
   addEventListener("scroll", function () {
     var h = document.documentElement, p = Math.round((scrollY + innerHeight) / h.scrollHeight * 100);
