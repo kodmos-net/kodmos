@@ -320,7 +320,8 @@ html.light .st5.v svg,html.light .st5.gold svg{color:#F29A0C}
 .contact h2{margin:0 auto 26px;font-size:clamp(40px,6vw,84px)}
 .contact p{color:var(--mute);font-size:19px;line-height:1.6;margin:0 auto 44px;max-width:560px}
 .contact .cta{justify-content:center;opacity:1;animation:none}
-.chans{display:flex;justify-content:center;gap:34px;margin-top:28px;color:var(--mute);font-size:15px}
+.chans{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px;margin-top:28px;color:var(--mute);font-size:15px}
+@media(max-width:400px){.chans{gap:0 22px}}
 .chans a{padding:12px 2px}.chans a:hover{color:var(--ink)}
 .horizon{position:absolute;left:50%;bottom:-1790px;width:2000px;height:2000px;margin-left:-1000px;border-radius:50%;background:radial-gradient(circle at 50% 0%,#1A1440 0%,#07060F 30%);box-shadow:0 -2px 0 rgba(255,140,170,.9),0 -20px 80px rgba(255,77,109,.55),0 -80px 200px rgba(124,108,255,.35);z-index:1;will-change:transform}
 footer{padding:30px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line);background:#07060F}
@@ -828,7 +829,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
   <h2 class="rv">Связаться</h2>
   <p class="rv">Опишите задачу в паре предложений. Ответим, что можно сделать и как, обычно в течение дня.</p>
   <div class="cta rv"><a class="btn" href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener">Написать в Telegram</a></div>
-  <div class="chans rv"><a href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/kodmos.studio/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="chans rv"><a href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/kodmos.studio/" target="_blank" rel="noopener">Instagram</a><a href="mailto:help@kodmos.net">help@kodmos.net</a></div>
   </div>
   <div class="kc rv" id="kc">
     <div class="kc-h"><i class="kc-av"><svg><use href="#eclav"/></svg></i><div><b>Kodmos</b><small>быстрые ответы на частые вопросы</small></div><span class="kc-on">автоответ</span></div>
@@ -1023,7 +1024,7 @@ const C={
  'что':'Делаем то, что экономит время и приводит клиентов:\n• сайт или лендинг с формой заявки\n• онлайн-запись с напоминаниями\n• ассистента, который отвечает клиентам\n• приём оплаты с чеками\n• все заявки в одном месте',
  'цена':'Зависит от задачи, поэтому сначала короткий созвон. Цену и сроки называем до начала работы, а прототип показываем до основной оплаты.',
  'как':'1. Созвон: где теряются заявки, что делается руками\n2. Показываем, как будет выглядеть и работать\n3. Делаем и проверяем на живых заявках\n4. Остаёмся на связи: правки и поддержка',
- 'связь':'Напишите пару предложений о задаче в Telegram: @kodmoshelpBot\nОтветим в течение дня.',
+ 'связь':'Напишите пару предложений о задаче в Telegram: @kodmoshelpBot\nИли на почту: help@kodmos.net\nОтветим в течение дня.',
  'кто':'Нас двое: один делает, второй общается с клиентами. Так вы всегда говорите с живым человеком.',
  'маг':'Да, делаем: каталог, корзина, оплата и доставка. Если товаров немного, часто хватает лендинга с каталогом и оплатой. Расскажите, что продаёте, подскажем вариант.',
  'прим':'Пролистайте вверх до блока «Работы»: там живые сайты и два наших приложения, всё можно открыть и потрогать.',
