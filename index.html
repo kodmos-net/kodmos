@@ -444,7 +444,15 @@ html.light #send:hover{box-shadow:0 6px 20px -6px rgba(222,46,85,.6)}
 @media(max-width:600px){#out{height:340px}.kc-h{padding:12px 14px}.kc-q{padding:0 14px 12px}.km{font-size:14px}}
 
 /* работы */
-.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.wk{display:flex;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:-14px -6px -50px;padding:14px 6px 50px;cursor:grab;--ml:0px;--mr:70px;-webkit-mask:linear-gradient(90deg,transparent 0,#000 var(--ml),#000 calc(100% - var(--mr)),transparent);mask:linear-gradient(90deg,transparent 0,#000 var(--ml),#000 calc(100% - var(--mr)),transparent)}
+.wk.mid{--ml:70px}.wk.end{--mr:0px}
+.wk::-webkit-scrollbar{display:none}
+.wk.drag{cursor:grabbing}.wk.drag .wc{pointer-events:none}
+.wk>.wc{flex:0 0 calc((100% - 72px)/4.25)}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-34px 0 40px}
+.wnav{display:flex;gap:8px}.wnav[hidden]{display:none}
+.wnb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .3s,opacity .3s}
+.wnb svg{width:20px;height:20px}.wnb:hover{border-color:var(--v)}.wnb:disabled{opacity:.3;cursor:default;border-color:var(--line)}
 .wc{display:block;color:inherit;text-decoration:none;outline:none}
 .wf{position:relative;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#0C0B17;overflow:hidden;box-shadow:0 30px 70px -40px rgba(124,108,255,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
 .wc:hover .wf,.wc:focus-visible .wf{transform:translateY(-6px);border-color:rgba(156,140,255,.45);box-shadow:0 40px 80px -36px rgba(124,108,255,.8)}
@@ -469,11 +477,11 @@ html.light .wf{background:#fff;border-color:rgba(18,19,28,.1);box-shadow:0 30px 
 html.light .wb{background:#F0F1F7;border-color:rgba(18,19,28,.07)}
 html.light .wb i{background:rgba(18,19,28,.16)}
 html.light .wb span{background:#fff}
-@media(max-width:1100px){.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.wk>.wc{flex-basis:calc((100% - 24px)/2.3)}}
 @media(max-width:700px){
 .wk{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 10px;scrollbar-width:none}
 .wk::-webkit-scrollbar{display:none}
-.wc{flex:none;width:212px;scroll-snap-align:center}
+.wc,.wk>.wc{flex:none;width:212px;scroll-snap-align:center}
 .wb{display:none}
 
 .wf{border-radius:34px;border:7px solid #1B1828;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(124,108,255,.7)}
@@ -497,7 +505,7 @@ html.light .wf{border-color:#1B1828}
 .wg span{font-size:11px;padding:5px 9px}
 }
 /* приложения */
-.wsw{position:relative;display:inline-flex;gap:4px;padding:4px;margin:-34px 0 40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.wsw{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .wsw button{font:600 15px/1 var(--sans);color:var(--mute);background:none;border:0;padding:11px 20px;border-radius:999px;cursor:pointer;transition:color .3s,background .3s}
 .wsw button.on{color:#fff;background:linear-gradient(135deg,var(--a),var(--v))}
 .wsw button:not(.on):hover{color:var(--ink)}
@@ -549,7 +557,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 @media(max-width:860px){.apc{grid-template-columns:1fr;justify-items:center;text-align:center}.apt>p,.aps{margin-left:auto;margin-right:auto}.aps{text-align:left}.apb{justify-content:center}}
 @media(max-width:700px){
 .apf{cursor:pointer}
-.wsw{margin:-38px 0 28px}
+.wrow{margin:-38px 0 28px}.wnav{display:none}
 .ap{gap:40px}.apc{gap:28px}.apc+.apc{padding-top:40px}
 .apf{width:220px;height:452px;border-width:8px;border-radius:36px}
 .apf iframe{display:none}
@@ -641,15 +649,16 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 <section id="sites"><div class="wrap">
   <div class="kicker rv">ПРИМЕРЫ РАБОТ</div>
   <h2 class="rv" id="wkh">Сайты, которые мы разработали</h2>
-  <div class="wsw rv" id="wsw" role="tablist"><button class="on" role="tab" aria-selected="true" data-p="wk" data-h="Сайты, которые мы разработали">Сайты</button><button role="tab" aria-selected="false" data-p="ap" data-h="Приложения, которые можно потрогать">Приложения</button></div>
+  <div class="wrow rv"><div class="wsw" id="wsw" role="tablist"><button class="on" role="tab" aria-selected="true" data-p="wk" data-h="Сайты, которые мы разработали">Сайты</button><button role="tab" aria-selected="false" data-p="ap" data-h="Приложения, которые можно потрогать">Приложения</button></div><div class="wnav" id="wnav"><button type="button" class="wnb" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="wnb" data-d="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <div class="wk" id="wk">
-    <a class="wc rv" style="--sbl:#E2E1DD;--sbn:#0E0E0E;--stl:#111" href="https://shtrih.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>shtrih.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-l.webp"><img class="wl" src="img/works/shtrih-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-n.webp"><img class="wn" src="img/works/shtrih-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Штрих</b><small>Тату-студия</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Примерка тату на фото</span><span>Книга эскизов</span></div></a>
+    <a class="wc rv" style="--sbl:#0B0A14;--sbn:#0B0A14;--stl:#fff" href="https://sinaps.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>sinaps-ai.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-l.webp"><img class="wl" src="img/works/sinaps-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-n.webp"><img class="wn" src="img/works/sinaps-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Синапс</b><small>ИИ-агентство</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>3D-сцена</span><span>Ответ из частиц</span></div></a>
+    <a class="wc rv" style="--sbl:#2D3637;--sbn:#110D0C;--stl:#fff" href="https://golden-hour.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>goldenhour.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-l.webp"><img class="wl" src="img/works/golden-hour-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-n.webp"><img class="wn" src="img/works/golden-hour-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Golden Hour</b><small>Онлайн-школа</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Оплата онлайн</span><span>Личный кабинет</span></div></a>
     <a class="wc rv" style="--sbl:#F0F0F0;--sbn:#151515;--stl:#111" href="https://fundament.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>fundament-spb.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/otves-m-l.webp"><img class="wl" src="img/works/otves-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/otves-m-n.webp"><img class="wn" src="img/works/otves-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Фундамент</b><small>Ремонт квартир</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Калькулятор сметы</span><span>До и после</span></div></a>
+    <a class="wc rv" style="--sbl:#E2E1DD;--sbn:#0E0E0E;--stl:#111" href="https://shtrih.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>shtrih.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-l.webp"><img class="wl" src="img/works/shtrih-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-n.webp"><img class="wn" src="img/works/shtrih-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Штрих</b><small>Тату-студия</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Примерка тату на фото</span><span>Книга эскизов</span></div></a>
+    <a class="wc rv" style="--sbl:#FEF8F3;--sbn:#170B18;--stl:#111" href="https://tyanuchka.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>tyanuchka.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-l.webp"><img class="wl" src="img/works/tyanuchka-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-n.webp"><img class="wn" src="img/works/tyanuchka-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Тянучка</b><small>Мармелад</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Конструктор коробки</span><span>Опт</span></div></a>
     <a class="wc rv" style="--sbl:#F7F1EC;--sbn:#160F11;--stl:#111" href="https://anfilada.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>anfilada-hall.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/anfilada-m-l.webp"><img class="wl" src="img/works/anfilada-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/anfilada-m-n.webp"><img class="wn" src="img/works/anfilada-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Анфилада</b><small>Банкетный зал</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Рассадка гостей</span><span>Расчёт банкета</span></div></a>
     <a class="wc rv" style="--sbl:#FFFFFF;--sbn:#0C1310;--stl:#111" href="https://32.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>dental32.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/32-m-l.webp"><img class="wl" src="img/works/32-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/32-m-n.webp"><img class="wn" src="img/works/32-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Стоматология 32</b><small>Клиника</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>ИИ-консультант</span><span>Запись к врачу</span></div></a>
     <a class="wc rv" style="--sbl:#F3F1ED;--sbn:#0C0E12;--stl:#111" href="https://pit-stop.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>pitstop-service.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-l.webp"><img class="wl" src="img/works/pit-stop-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-n.webp"><img class="wn" src="img/works/pit-stop-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Pit Stop</b><small>Автосервис</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Онлайн-запись</span><span>Статус ремонта</span></div></a>
-    <a class="wc rv" style="--sbl:#FEF8F3;--sbn:#170B18;--stl:#111" href="https://tyanuchka.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>tyanuchka.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-l.webp"><img class="wl" src="img/works/tyanuchka-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/tyanuchka-m-n.webp"><img class="wn" src="img/works/tyanuchka-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Тянучка</b><small>Мармелад</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Конструктор коробки</span><span>Опт</span></div></a>
-    <a class="wc rv" style="--sbl:#2D3637;--sbn:#110D0C;--stl:#fff" href="https://golden-hour.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>goldenhour.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-l.webp"><img class="wl" src="img/works/golden-hour-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-n.webp"><img class="wn" src="img/works/golden-hour-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Golden Hour</b><small>Онлайн-школа</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Оплата онлайн</span><span>Личный кабинет</span></div></a>
     <a class="wc rv" style="--sbl:#ECE8DC;--sbn:#0F0F0F;--stl:#111" href="https://brew-go.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>brewgo.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-l.webp"><img class="wl" src="img/works/brew-go-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-n.webp"><img class="wn" src="img/works/brew-go-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Brew & Go</b><small>Кофейня навынос</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Заказ заранее</span><span>Оплата онлайн</span></div></a>
   </div>
   <div class="ap" id="ap" hidden>
@@ -1101,7 +1110,7 @@ cs.forEach(c=>{const st=[...c.querySelectorAll('.aps button')],f=c.querySelector
   c.querySelector('.apr').onclick=()=>{st.forEach(b=>delete b.dataset.d);mark(st,-1);f.src=url(c)};
   c.querySelector('.apo').onclick=()=>open(c);c.querySelector('.apf').addEventListener('click',()=>{if(mob.matches)open(c);else{load(c);reveal(c)}})});
 function show(p){bs.forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  wk.hidden=p!=='wk';ap.hidden=p!=='ap';h.textContent=bs.find(b=>b.dataset.p===p).dataset.h;
+  wk.hidden=p!=='wk';ap.hidden=p!=='ap';const wn=document.getElementById('wnav');if(wn)wn.hidden=p!=='wk';h.textContent=bs.find(b=>b.dataset.p===p).dataset.h;
   if(p==='ap'&&!mob.matches)cs.forEach(load)}
 bs.forEach(b=>b.onclick=()=>show(b.dataset.p));
 let x=null;
@@ -1117,4 +1126,20 @@ function close(){if(!x||x.hidden)return;x.hidden=true;x.querySelector('iframe').
 })();
 </script>
 <script>(function(){const H=document.documentElement,t=()=>{const d=new Date();H.style.setProperty('--now','"'+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+'"')};t();setInterval(t,15000)})();</script>
+<script>
+// лента работ: стрелки и перетаскивание мышью, без доводки
+(function(){const wk=document.getElementById('wk'),nav=document.getElementById('wnav');if(!wk||!nav)return;
+const [pv,nx]=nav.querySelectorAll('.wnb');
+const st=()=>{const m=wk.scrollWidth-wk.clientWidth;pv.disabled=wk.scrollLeft<4;nx.disabled=wk.scrollLeft>m-4;wk.classList.toggle('end',wk.scrollLeft>m-4);wk.classList.toggle('mid',wk.scrollLeft>=4)};
+const step=()=>{const c=wk.querySelector('.wc');return c?c.getBoundingClientRect().width+24:300};
+nav.querySelectorAll('.wnb').forEach(b=>b.onclick=()=>wk.scrollBy({left:step()*+b.dataset.d,behavior:'smooth'}));
+wk.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();
+let x0=0,s0=0,down=false,moved=false;
+wk.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;down=true;moved=false;x0=e.clientX;s0=wk.scrollLeft});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;wk.classList.add('drag')}if(moved)wk.scrollLeft=s0-dx});
+addEventListener('pointerup',()=>{if(!down)return;down=false;setTimeout(()=>wk.classList.remove('drag'),0)});
+wk.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+wk.addEventListener('dragstart',e=>e.preventDefault());
+})();
+</script>
 </body></html>
