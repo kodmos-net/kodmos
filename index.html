@@ -86,25 +86,6 @@ h2{font:800 clamp(34px,4.8vw,60px)/1.02 var(--sans);letter-spacing:-.04em;margin
 .planet .ld{offset-rotate:0deg}.planet .l1{offset-path:path('M10 8Q12 28 32 40')}.planet .l2{offset-path:path('M32 6V40')}.planet .l3{offset-path:path('M54 8Q52 28 32 40')}.svc:hover .planet .ld{animation:pLd 2.4s ease-in infinite}.svc:hover .planet .l2{animation-delay:.4s}.svc:hover .planet .l3{animation-delay:.8s}@keyframes pLd{0%{offset-distance:0%;opacity:1}70%{offset-distance:100%;opacity:1}80%,100%{offset-distance:100%;opacity:0}}
 .svc:hover .planet .wv{animation:pWv 1.5s infinite}.svc:hover .planet .w2{animation-delay:.2s}.svc:hover .planet .w3{animation-delay:.4s}@keyframes pWv{0%,100%{opacity:.25}30%{opacity:1}}
 .planet .o1,.planet .o2{transform-origin:32px 32px;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.svc:hover .planet .o1{transform:rotate(120deg)}.svc:hover .planet .o2{transform:rotate(-60deg)}.planet .spk,.planet .spk2,.planet .pick{transform-box:fill-box;transform-origin:center}.svc:hover .planet .spk{animation:pSp 1.2s ease-in-out infinite}.svc:hover .planet .spk2{animation:pSp 1.2s .3s ease-in-out infinite}.svc:hover .planet .pick{animation:pPk 6s linear infinite}@keyframes pSp{50%{transform:scale(.72) rotate(20deg)}}@keyframes pPk{to{transform:rotate(360deg)}}
-.bag{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.ba{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#222}
-.ba>img{width:100%;height:100%;object-fit:cover;display:block}
-.b0{position:absolute;left:8px;bottom:8px;width:40%;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.b0 img{width:100%;height:100%;object-fit:cover;display:block}
-.b0 i{position:absolute;left:0;right:0;bottom:0;font:700 10px/1 var(--sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:4px 0;text-align:center}
-.svc .bnote{margin-top:12px;font-size:14px}
-@media(max-width:900px){.bag{grid-template-columns:1fr 1fr}}
-.svc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:center;min-height:0}
-.cmp{display:grid;gap:14px}
-.cr{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.02)}
-.cr small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cc span{font-size:13.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
-.cr.old .cc span{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(255,77,109,.6)}
-.cc b{color:var(--a);font-weight:700}
-.cc span.g{border:0;color:#fff;background:linear-gradient(135deg,var(--a),var(--v))}
-.cr em{display:block;margin-top:10px;font-style:normal;font-size:13.5px;color:var(--mute)}
-.cr.new{border-color:rgba(255,77,109,.35)}
 .one{display:grid;grid-template-columns:minmax(0,220px) minmax(80px,1fr) minmax(0,1.3fr);align-items:center;gap:0}
 .roles{display:grid;gap:12px}
 .roles span{font:600 15px/1 var(--sans);padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;text-align:center}
@@ -116,8 +97,8 @@ h2{font:800 clamp(34px,4.8vw,60px)/1.02 var(--sans);letter-spacing:-.04em;margin
 .hub{border-radius:28px;padding:34px 34px 36px;background:linear-gradient(135deg,rgba(255,77,109,.16),rgba(124,108,255,.16));border:1px solid rgba(255,77,109,.35);box-shadow:0 30px 80px -40px rgba(255,77,109,.6)}
 .hub b{display:block;font:800 clamp(34px,4vw,52px)/1 var(--sans);letter-spacing:-.04em;margin-bottom:16px;background:linear-gradient(90deg,var(--a),#9C8CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hub p{margin:0;color:var(--ink);opacity:.85;line-height:1.6;font-size:16.5px}
-html.light .cr{background:rgba(255,255,255,.6)}html.light .roles span{background:#fff}
-@media(max-width:900px){.svc.wide{grid-template-columns:1fr;gap:26px}.one{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr;gap:8px}.roles span{font-size:14px;padding:11px 12px}.merge{display:none}.hub{margin-top:18px}.hub{padding:26px 24px 28px}}
+html.light .roles span{background:#fff}
+@media(max-width:900px){.one{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr;gap:8px}.roles span{font-size:14px;padding:11px 12px}.merge{display:none}.hub{margin-top:18px}.hub{padding:26px 24px 28px}}
 .svc h3{margin:0 0 12px;font-size:22px;letter-spacing:-.02em}
 .svc p{margin:0;color:var(--mute);line-height:1.6;font-size:15.5px}
 
@@ -544,6 +525,19 @@ html.light .wf{border-color:#1B1828}
 html.light .wsw{background:rgba(18,19,28,.03)}
 .ap{display:grid;gap:56px}
 .ap[hidden],.wk[hidden]{display:none}
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.pv[hidden]{display:none}
+.pvc{position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:#111;isolation:isolate}
+.pvc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pvc:hover img{transform:scale(1.05)}
+.pvc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 32%,rgba(0,0,0,.9) 78%);z-index:1}
+.pvt{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+.pvt small{display:block;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.pvt b{display:flex;justify-content:space-between;align-items:center;font:800 28px/1 var(--sans);letter-spacing:-.01em}
+.pvt b svg{width:22px;height:22px;flex:none}
+.pvt p{margin:10px 0 0;font-size:14.5px;line-height:1.45;opacity:.88}
+.pvg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.pvg span{font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media(max-width:900px){.pv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 10px;scrollbar-width:none}.pv::-webkit-scrollbar{display:none}.pvc{flex:0 0 78%;scroll-snap-align:center}}
+@media(max-width:640px){.pvc img{transition:none}.pvc:hover img{transform:none}}
 .apc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center}
 .apc+.apc{padding-top:56px;border-top:1px solid var(--line)}
 .aph{position:relative}
@@ -688,7 +682,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 <section id="sites"><div class="wrap">
   <div class="kicker rv">ПРИМЕРЫ РАБОТ</div>
   <h2 class="rv" id="wkh">Сайты, которые мы разработали</h2>
-  <div class="wrow rv"><div class="wsw" id="wsw" role="tablist"><button class="on" role="tab" aria-selected="true" data-p="wk" data-h="Сайты, которые мы разработали">Сайты</button><button role="tab" aria-selected="false" data-p="ap" data-h="Приложения, которые можно потрогать">Приложения</button></div><div class="wnav" id="wnav"><button type="button" class="wnb" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="wnb" data-d="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  <div class="wrow rv"><div class="wsw" id="wsw" role="tablist"><button class="on" role="tab" aria-selected="true" data-p="wk" data-h="Сайты, которые мы разработали">Сайты</button><button role="tab" aria-selected="false" data-p="ap" data-h="Приложения, которые можно потрогать">Приложения</button><button role="tab" aria-selected="false" data-p="pv" data-h="Фото и видео для товаров">Фото и видео</button></div><div class="wnav" id="wnav"><button type="button" class="wnb" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="wnb" data-d="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <div class="wk" id="wk">
     <a class="wc rv" style="--sbl:#0B0A14;--sbn:#0B0A14;--stl:#fff" href="https://sinaps.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>sinaps-ai.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-l.webp"><img class="wl" src="img/works/sinaps-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-n.webp"><img class="wn" src="img/works/sinaps-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Синапс</b><small>ИИ-агентство</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>3D-сцена</span><span>Ответ из частиц</span></div></a>
     <a class="wc rv" style="--sbl:#2D3637;--sbn:#110D0C;--stl:#fff" href="https://golden-hour.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>goldenhour.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-l.webp"><img class="wl" src="img/works/golden-hour-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-n.webp"><img class="wn" src="img/works/golden-hour-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Golden Hour</b><small>Онлайн-школа</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Оплата онлайн</span><span>Личный кабинет</span></div></a>
@@ -699,6 +693,11 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
     <a class="wc rv" style="--sbl:#FFFFFF;--sbn:#0C1310;--stl:#111" href="https://32.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>dental32.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/32-m-l.webp"><img class="wl" src="img/works/32-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/32-m-n.webp"><img class="wn" src="img/works/32-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Стоматология 32</b><small>Клиника</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>ИИ-консультант</span><span>Запись к врачу</span></div></a>
     <a class="wc rv" style="--sbl:#F3F1ED;--sbn:#0C0E12;--stl:#111" href="https://pit-stop.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>pitstop-service.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-l.webp"><img class="wl" src="img/works/pit-stop-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-n.webp"><img class="wn" src="img/works/pit-stop-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Pit Stop</b><small>Автосервис</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Онлайн-запись</span><span>Статус ремонта</span></div></a>
     <a class="wc rv" style="--sbl:#ECE8DC;--sbn:#0F0F0F;--stl:#111" href="https://brew-go.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>brewgo.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-l.webp"><img class="wl" src="img/works/brew-go-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-n.webp"><img class="wn" src="img/works/brew-go-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Brew & Go</b><small>Кофейня навынос</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Заказ заранее</span><span>Оплата онлайн</span></div></a>
+  </div>
+  <div class="pv" id="pv" hidden>
+    <a class="pvc" href="https://orbita.kodmos.net/" target="_blank" rel="noopener"><img src="img/pv/orbita.webp" alt="" loading="lazy" decoding="async"><div class="pvt"><small>Часы</small><b>ORBITA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><p>Часы разбираются на детали и собираются обратно. Никто их не вскрывал.</p><div class="pvg"><span>Фотосессия</span><span>Ролик</span><span>Reels</span><span>Наружка</span></div></div></a>
+    <a class="pvc" href="https://ambra.kodmos.net/" target="_blank" rel="noopener"><img src="img/pv/ambra.webp" alt="" loading="lazy" decoding="async"><div class="pvt"><small>Парфюм</small><b>AMBRA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><p>Ноты аромата слетаются к флакону: бергамот, инжир, кедр.</p><div class="pvg"><span>Фотосессия</span><span>Ролик</span><span>Reels</span><span>Наружка</span></div></div></a>
+    <a class="pvc" href="https://volna.kodmos.net/" target="_blank" rel="noopener"><img src="img/pv/volna.webp" alt="" loading="lazy" decoding="async"><div class="pvt"><small>Кроссовки</small><b>VOLNA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><p>Пять расцветок из одного снимка. Кроссовок меняет цвет прямо в воздухе.</p><div class="pvg"><span>Фотосессия</span><span>Ролик</span><span>Reels</span><span>Наружка</span></div></div></a>
   </div>
   <div class="ap" id="ap" hidden>
     <article class="apc" data-src="apps/balance/" data-name="Баланс">
@@ -1135,7 +1134,7 @@ const upd=()=>{const t=H.classList.contains('light')?'light':'dark';cs.forEach(a
 upd();new MutationObserver(upd).observe(H,{attributes:true,attributeFilter:['class']})})();
 </script>
 <script>
-(function(){const sw=document.getElementById('wsw'),ap=document.getElementById('ap'),wk=document.getElementById('wk'),h=document.getElementById('wkh');if(!sw||!ap||!wk)return;
+(function(){const sw=document.getElementById('wsw'),ap=document.getElementById('ap'),pv=document.getElementById('pv'),wk=document.getElementById('wk'),h=document.getElementById('wkh');if(!sw||!ap||!wk)return;
 const bs=[...sw.querySelectorAll('button')],mob=matchMedia('(max-width:700px)'),cs=[...ap.querySelectorAll('.apc')];
 const thm=()=>document.documentElement.classList.contains('light')?'light':'dark';
 const url=c=>c.dataset.src+'?theme='+thm()+'&r='+Date.now();
@@ -1149,7 +1148,7 @@ cs.forEach(c=>{const st=[...c.querySelectorAll('.aps button')],f=c.querySelector
   c.querySelector('.apr').onclick=()=>{st.forEach(b=>delete b.dataset.d);mark(st,-1);f.src=url(c)};
   c.querySelector('.apo').onclick=()=>open(c);c.querySelector('.apf').addEventListener('click',()=>{if(mob.matches)open(c);else{load(c);reveal(c)}})});
 function show(p){bs.forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  wk.hidden=p!=='wk';ap.hidden=p!=='ap';const wn=document.getElementById('wnav');if(wn)wn.hidden=p!=='wk';h.textContent=bs.find(b=>b.dataset.p===p).dataset.h;
+  wk.hidden=p!=='wk';ap.hidden=p!=='ap';if(pv)pv.hidden=p!=='pv';const wn=document.getElementById('wnav');if(wn)wn.hidden=p!=='wk';h.textContent=bs.find(b=>b.dataset.p===p).dataset.h;
   if(p==='ap'&&!mob.matches)cs.forEach(load)}
 bs.forEach(b=>b.onclick=()=>show(b.dataset.p));
 let x=null;
