@@ -86,6 +86,30 @@ h2{font:800 clamp(34px,4.8vw,60px)/1.02 var(--sans);letter-spacing:-.04em;margin
 .planet .ld{offset-rotate:0deg}.planet .l1{offset-path:path('M10 8Q12 28 32 40')}.planet .l2{offset-path:path('M32 6V40')}.planet .l3{offset-path:path('M54 8Q52 28 32 40')}.svc:hover .planet .ld{animation:pLd 2.4s ease-in infinite}.svc:hover .planet .l2{animation-delay:.4s}.svc:hover .planet .l3{animation-delay:.8s}@keyframes pLd{0%{offset-distance:0%;opacity:1}70%{offset-distance:100%;opacity:1}80%,100%{offset-distance:100%;opacity:0}}
 .svc:hover .planet .wv{animation:pWv 1.5s infinite}.svc:hover .planet .w2{animation-delay:.2s}.svc:hover .planet .w3{animation-delay:.4s}@keyframes pWv{0%,100%{opacity:.25}30%{opacity:1}}
 .planet .o1,.planet .o2{transform-origin:32px 32px;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.svc:hover .planet .o1{transform:rotate(120deg)}.svc:hover .planet .o2{transform:rotate(-60deg)}.planet .spk,.planet .spk2,.planet .pick{transform-box:fill-box;transform-origin:center}.svc:hover .planet .spk{animation:pSp 1.2s ease-in-out infinite}.svc:hover .planet .spk2{animation:pSp 1.2s .3s ease-in-out infinite}.svc:hover .planet .pick{animation:pPk 6s linear infinite}@keyframes pSp{50%{transform:scale(.72) rotate(20deg)}}@keyframes pPk{to{transform:rotate(360deg)}}
+.svc.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;min-height:0}
+.cmp{display:grid;gap:14px}
+.cr{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.02)}
+.cr small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cc span{font-size:13.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.cr.old .cc span{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(255,77,109,.6)}
+.cc b{color:var(--a);font-weight:700}
+.cc span.g{border:0;color:#fff;background:linear-gradient(135deg,var(--a),var(--v))}
+.cr em{display:block;margin-top:10px;font-style:normal;font-size:13.5px;color:var(--mute)}
+.cr.new{border-color:rgba(255,77,109,.35)}
+.one{display:grid;grid-template-columns:minmax(0,220px) minmax(80px,1fr) minmax(0,1.3fr);align-items:center;gap:0}
+.roles{display:grid;gap:12px}
+.roles span{font:600 15px/1 var(--sans);padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;text-align:center}
+.merge{width:100%;height:300px}
+.merge path{stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+.one.in .merge path{stroke-dashoffset:0}
+.one.in .merge path:nth-child(2),.one.in .roles span:nth-child(2){transition-delay:.08s}.one.in .merge path:nth-child(3),.one.in .roles span:nth-child(3){transition-delay:.16s}.one.in .merge path:nth-child(4),.one.in .roles span:nth-child(4){transition-delay:.24s}.one.in .merge path:nth-child(5),.one.in .roles span:nth-child(5){transition-delay:.32s}.one.in .merge path:nth-child(6),.one.in .roles span:nth-child(6){transition-delay:.4s}
+.one .roles span{transform:translateX(-24px);opacity:0}.one.in .roles span{transform:none;opacity:1}
+.hub{border-radius:28px;padding:34px 34px 36px;background:linear-gradient(135deg,rgba(255,77,109,.16),rgba(124,108,255,.16));border:1px solid rgba(255,77,109,.35);box-shadow:0 30px 80px -40px rgba(255,77,109,.6)}
+.hub b{display:block;font:800 clamp(34px,4vw,52px)/1 var(--sans);letter-spacing:-.04em;margin-bottom:16px;background:linear-gradient(90deg,var(--a),#9C8CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub p{margin:0;color:var(--ink);opacity:.85;line-height:1.6;font-size:16.5px}
+html.light .cr{background:rgba(255,255,255,.6)}html.light .roles span{background:#fff}
+@media(max-width:900px){.svc.wide{grid-template-columns:1fr;gap:26px}.one{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr;gap:8px}.roles span{font-size:14px;padding:11px 12px}.merge{display:none}.hub{margin-top:18px}.hub{padding:26px 24px 28px}}
 .svc h3{margin:0 0 12px;font-size:22px;letter-spacing:-.02em}
 .svc p{margin:0;color:var(--mute);line-height:1.6;font-size:15.5px}
 
@@ -612,7 +636,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 <div class="scroll-hint"></div>
 </header>
 
-<div class="marq"><div class="tr" id="mq"><span>Сайты</span><span>Онлайн-запись</span><span>Приём оплаты</span><span>ИИ-ассистенты</span><span>Заявки в CRM</span><span>Боты</span><span>Личные кабинеты</span></div></div>
+<div class="marq"><div class="tr" id="mq"><span>Сайты</span><span>Онлайн-запись</span><span>Приём оплаты</span><span>ИИ-ассистенты</span><span>Заявки в CRM</span><span>Боты</span><span>Личные кабинеты</span><span>ИИ-фото для каталога</span></div></div>
 
 <section id="services"><div class="wrap">
   <div class="kicker rv">УСЛУГИ</div>
@@ -624,7 +648,15 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
     <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3" opacity=".35"><path d="M10 8Q12 28 32 40"/><path d="M32 6V40"/><path d="M54 8Q52 28 32 40"/></g><circle class="ld l1" r="3.5" fill="#9C8CFF"/><circle class="ld l2" r="3.5" fill="#FF4D6D"/><circle class="ld l3" r="3.5" fill="#9C8CFF"/><path d="M8 38h13l4 7h14l4-7h13v13a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Заявки в одно место</h3><p>Сайт, мессенджеры, Авито: все обращения приходят в CRM, таблицу или чат менеджеру.</p></div>
     <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><rect x="4" y="18" width="34" height="24" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 25h34" stroke="currentColor" stroke-width="4.5" opacity=".3"/><rect x="9" y="30" width="8" height="6" rx="1.6" fill="#FF4D6D"/><g fill="none" stroke="#9C8CFF" stroke-width="2.5" stroke-linecap="round"><path class="wv w1" d="M45 26a4.5 4.5 0 0 1 0 9"/><path class="wv w2" d="M45 21a9.5 9.5 0 0 1 0 19"/><path class="wv w3" d="M45 16a14.5 14.5 0 0 1 0 29"/></g><circle cx="35" cy="45" r="8" fill="#FF4D6D" style="stroke:var(--bg)" stroke-width="3"/><path d="M31.5 45l2.5 2.5 4.5-5" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Приём оплаты</h3><p>Подключаем эквайринг к сайту или боту и настраиваем чеки по закону.</p></div>
     <div class="svc rv"><svg class="planet" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="46" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 9v46" stroke="currentColor" stroke-width="2.5"/><path d="M10 20h4M10 28h4M10 36h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".4"/><rect class="bar" x="26" y="34" width="7" height="13" rx="2" fill="#9C8CFF" fill-opacity=".55"/><rect class="bar b2" x="37" y="26" width="7" height="21" rx="2" fill="#9C8CFF"/><rect class="bar b3" x="48" y="18" width="5" height="29" rx="2" fill="#FF4D6D"/></svg><h3>Система под процесс</h3><p>Личный кабинет, CRM, отчёты и роли сотрудников. Делаем по частям.</p></div>
+
+    <div class="svc wide rv"><div><svg class="planet" viewBox="0 0 64 64"><rect x="5" y="12" width="54" height="42" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 12l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><g class="rise"><path d="M24 24l5-3h6l5 3 5 6-5 3-2-2v15H26V31l-2 2-5-3z" fill="#FF4D6D" stroke="#FF4D6D" stroke-width="1.5" stroke-linejoin="round"/><path d="M29 21q3 4 6 0" fill="none" stroke="white" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></g><path class="spk2" d="M51 17q.9 3.8 4.5 4.5q-3.6.7-4.5 4.5q-.9-3.8-4.5-4.5q3.6-.7 4.5-4.5z" fill="#9C8CFF"/></svg><h3>ИИ-фото и видео для каталога</h3><p>Присылаете вещи или товары, снятые на телефон. Получаете кадры как из студии: одежду на моделях, предметную съёмку, баннеры и короткие ролики для соцсетей.</p></div><div class="cmp"><div class="cr old"><small>Обычная съёмка</small><div class="cc"><span>фотограф</span><span>студия</span><span>модели</span><span>визажист</span><span>ретушёр</span></div><em>неделя-две и новый бюджет на каждую коллекцию</em></div><div class="cr new"><small>С нами</small><div class="cc"><span>фото с телефона</span><b>→</b><span class="g">готовые кадры для сайта и маркетплейсов</span></div><em>без студии и выезда, новые кадры по мере новых товаров</em></div></div></div>
   </div>
+</div></section>
+
+<section id="one"><div class="wrap">
+  <div class="kicker rv">ОДНА СТУДИЯ</div>
+  <h2 class="rv">Вместо шести подрядчиков</h2>
+  <div class="one rv"><div class="roles"><span>Дизайнер</span><span>Программист</span><span>Копирайтер</span><span>Фотограф</span><span>Настройщик CRM</span><span>Разработчик ботов</span></div><svg class="merge" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mgr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C8CFF" stop-opacity=".25"/><stop offset="1" stop-color="#FF4D6D"/></linearGradient></defs><g fill="none" stroke="url(#mgr)" stroke-width="2"><path d="M0 25C110 25 90 150 200 150"/><path d="M0 75C110 75 90 150 200 150"/><path d="M0 125C110 125 90 150 200 150"/><path d="M0 175C110 175 90 150 200 150"/><path d="M0 225C110 225 90 150 200 150"/><path d="M0 275C110 275 90 150 200 150"/></g></svg><div class="hub"><b>Kodmos</b><p>Один договор и один ответственный. Сайт, тексты, фото, CRM и боты сразу работают вместе, а не стыкуются между шестью людьми.</p></div></div>
 </div></section>
 
 <section id="process"><div class="wrap">
