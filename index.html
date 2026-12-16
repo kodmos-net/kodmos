@@ -59,12 +59,6 @@ h1 .g .w{color:inherit}
 @keyframes pl{50%{transform:scale(1.06);opacity:.7}}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
-/* marquee */
-.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;background:rgba(4,5,10,.5)}
-.marq .tr{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite;font:700 clamp(22px,3vw,34px) var(--sans);letter-spacing:-.02em;color:rgba(255,255,255,.85);white-space:nowrap}
-.marq .tr span{display:flex;align-items:center;gap:56px}
-.marq .tr span:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 18px var(--a)}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 section{padding:140px 0;position:relative}
 
@@ -391,9 +385,6 @@ html.light .btn.ghost{color:var(--ink);background:rgba(18,19,28,.04);border-colo
 html.light .btn.ghost:hover{background:rgba(18,19,28,.09)}
 html.light .btn:hover{box-shadow:0 10px 36px -8px rgba(222,46,85,.55)}
 html.light h1 .g .w{color:inherit}
-html.light html.light html.light .marq{background:rgba(255,255,255,.6)}
-html.light .marq .tr{color:rgba(18,19,28,.85)}
-html.light .marq .tr span:after{box-shadow:0 0 14px rgba(255,77,109,.6)}
 html.light .svc{background:rgba(255,255,255,.72);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 50px -34px rgba(60,50,140,.35)}
 html.light .svc:hover{border-color:rgba(222,46,85,.4);box-shadow:0 30px 60px -30px rgba(124,108,255,.45)}
 html.light .planet [fill="#fff"]:not([fill-opacity]){fill:var(--ink)}
@@ -601,6 +592,30 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 .apb a{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.wc:hover .wv img,.wc.act .wv img{transform:none}}
+
+/* третий проход: замечания свежего взгляда */
+.tg{display:none}
+.btn .tgi{width:18px;height:18px;flex:none;margin-right:8px;vertical-align:-3px}
+nav .btn .bt-s{display:none}
+@media(max-width:640px){nav .btn .bt-l{display:none}nav .btn .bt-s{display:inline}}
+.lead{color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
+.sys{max-width:420px}#ecl{opacity:.75}
+.svc p{color:color-mix(in srgb,var(--ink) 74%,var(--bg));font-size:16px}
+.svc .pr{display:block;margin:-4px 0 12px;font:700 19px/1.2 var(--sans);color:var(--ink)}
+.fpath{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:0}
+.step,.step:nth-child(even){width:auto;align-self:auto}
+.step h3{font-size:24px}.step p{font-size:16px;color:color-mix(in srgb,var(--ink) 74%,var(--bg))}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 24px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.wnote{margin:-14px 0 26px;color:color-mix(in srgb,var(--ink) 74%,var(--bg));font-size:16px}
+.pledge{list-style:none;margin:0;padding:0;display:grid;gap:22px;max-width:900px;font:500 clamp(20px,2.2vw,26px)/1.4 var(--sans);letter-spacing:-.01em}
+.pledge b{color:var(--ink)}
+.stb span{font-size:14px;color:color-mix(in srgb,var(--tx) 72%,transparent)}
+.chans a:first-child{color:var(--ink);font-weight:700;font-size:17px}
+.contact{padding-bottom:110px;min-height:0}
+@media(max-width:640px){.hero .sys{display:none}}
+@media(max-width:400px){nav .btn .bt-s{display:none}nav .btn .tgi{margin:0}nav .btn{padding-left:14px;padding-right:14px}}
 </style><script defer src="https://kodmos.net/k.js"></script></head><body>
 <canvas id="warp" aria-hidden="true"></canvas>
 
@@ -618,33 +633,32 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
   <a class="logo" href="#" aria-label="Kodmos"><svg viewBox="0 0 24 64" aria-hidden="true"><path d="M19 16 6 32l13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>k<span class="o">o</span>dmos<svg viewBox="0 0 24 64" aria-hidden="true"><path d="M5 16l13 16-13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <div class="links"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#sites">Работы</a><a href="#contact">Контакты</a></div>
   <button class="tg" id="tg" type="button" aria-label="Переключить тему" title="Тема: светлая или тёмная"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="tgSunG" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#FFE7B0"/><stop offset=".5" stop-color="#FF9A5E"/><stop offset="1" style="stop-color:var(--a)"/></radialGradient><clipPath id="tgClipE"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#tgClipE)"><circle class="e-glow" cx="12" cy="12" r="9.2"/><circle class="e-sun" cx="12" cy="12" r="6"/><g class="e-crn"><circle class="e-halo" cx="12" cy="12" r="7.7"/><circle class="e-cor" cx="12" cy="12" r="6.95"/></g><circle class="e-moon" cx="12" cy="12" r="6.6"/><g class="e-dia"><circle cx="18.95" cy="12" r="2.1"/><circle cx="18.95" cy="12" r="1"/></g></g></svg></button>
-  <a class="btn" href="#contact">Написать</a>
+  <a class="btn" href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="tgi"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4Z" fill="currentColor"/></svg><span class="bt-l">Написать в Telegram</span><span class="bt-s">Telegram</span></a>
   <button class="mn" id="mn" type="button" aria-label="Разделы" aria-expanded="false"><i></i><i></i></button>
 </div></nav>
 
 <main>
 <header class="hero"><div class="wrap">
   <div>
-    <h1 id="h1">Сайты <span class="g">и автоматизация</span> для бизнеса</h1>
-    <p class="lead">Сайт, запись, оплата, боты и CRM работают вместе, и заявки не теряются.</p>
-    <div class="cta"><a class="btn" href="#contact">Обсудить проект</a><a class="btn ghost" href="#services">Что мы делаем</a></div>
+    <h1 id="h1">Заявки с сайта, Авито и Instagram в одном Telegram</h1>
+    <p class="lead">Делаем сайты, онлайн-запись, оплату и ботов, которые работают вместе.</p>
+    <div class="cta"><a class="btn" href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="tgi"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4Z" fill="currentColor"/></svg>Написать в Telegram</a><a class="btn ghost" href="#services">Что мы делаем</a></div>
   </div>
   <div class="sys" id="sys"><canvas id="ecl" aria-hidden="true"></canvas></div>
 </div>
 
 </header>
 
-<div class="marq"><div class="tr" id="mq"><span>Сайты</span><span>Онлайн-запись</span><span>Приём оплаты</span><span>ИИ-ассистенты</span><span>Заявки в CRM</span><span>Боты</span><span>Личные кабинеты</span></div></div>
 
 <section id="services"><div class="wrap">
   <h2 class="rv">Что делаем</h2>
   <div class="svcs">
-    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="44" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 19h54" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="14" r="1.6" fill="currentColor"/><circle cx="16.5" cy="14" r="1.6" fill="currentColor"/><circle cx="22" cy="14" r="1.6" fill="currentColor"/><g class="rise"><g transform="rotate(-18 32 37)"><path d="M16 37a16 4.5 0 0 1 32 0" fill="none" stroke="#9C8CFF" stroke-width="2"/></g><circle cx="32" cy="37" r="9" fill="#FF4D6D"/><circle cx="29" cy="34" r="2.4" fill="white" fill-opacity=".45"/><g transform="rotate(-18 32 37)"><path d="M48 37a16 4.5 0 0 1 -32 0" fill="none" stroke="#9C8CFF" stroke-width="2"/></g></g></svg><h3>Сайт или лендинг</h3><p>Дизайн по вашим примерам, адаптив под телефон, формы заявок. Домен и хостинг оформлены на вас.</p></div>
-    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="7" y="11" width="50" height="45" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 23h50M20 6v9M44 6v9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><g fill="currentColor" opacity=".3"><circle cx="18" cy="32" r="3"/><circle cx="32" cy="32" r="3"/><circle cx="18" cy="46" r="3"/><circle cx="32" cy="46" r="3"/><circle cx="46" cy="46" r="3"/></g><circle class="pick" cx="46" cy="32" r="6.5" fill="none" stroke="#9C8CFF" stroke-width="1.5" stroke-dasharray="2 2.5"/><circle cx="46" cy="32" r="3.6" fill="#FF4D6D"/></svg><h3>Онлайн-запись</h3><p>Клиент записывается сам на сайте или в мессенджере и получает напоминание. Календарь мастеров.</p></div>
-    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><path d="M32 13V7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="32" cy="5" r="3" fill="#9C8CFF"/><rect x="6" y="29" width="6" height="12" rx="3" fill="currentColor"/><rect x="52" y="29" width="6" height="12" rx="3" fill="currentColor"/><circle cx="32" cy="35" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18" y="25" width="28" height="20" rx="10" fill="#FF4D6D"/><path class="eye" d="M23 37q3.5-5 7 0M34 37q3.5-5 7 0" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><path class="spk2" d="M55 9q.8 3.4 4 4q-3.2.6-4 4q-.8-3.4-4-4q3.2-.6 4-4z" fill="#9C8CFF"/></svg><h3>ИИ-ассистент</h3><p>Отвечает клиентам по вашему прайсу и правилам, сложные вопросы передаёт сотруднику.</p></div>
-    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3" opacity=".35"><path d="M10 8Q12 28 32 40"/><path d="M32 6V40"/><path d="M54 8Q52 28 32 40"/></g><circle class="ld l1" r="3.5" fill="#9C8CFF"/><circle class="ld l2" r="3.5" fill="#FF4D6D"/><circle class="ld l3" r="3.5" fill="#9C8CFF"/><path d="M8 38h13l4 7h14l4-7h13v13a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Заявки в одно место</h3><p>Сайт, мессенджеры, Авито: все обращения приходят в CRM, таблицу или чат менеджеру.</p></div>
-    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="4" y="18" width="34" height="24" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 25h34" stroke="currentColor" stroke-width="4.5" opacity=".3"/><rect x="9" y="30" width="8" height="6" rx="1.6" fill="#FF4D6D"/><g fill="none" stroke="#9C8CFF" stroke-width="2.5" stroke-linecap="round"><path class="wv w1" d="M45 26a4.5 4.5 0 0 1 0 9"/><path class="wv w2" d="M45 21a9.5 9.5 0 0 1 0 19"/><path class="wv w3" d="M45 16a14.5 14.5 0 0 1 0 29"/></g><circle cx="35" cy="45" r="8" fill="#FF4D6D" style="stroke:var(--bg)" stroke-width="3"/><path d="M31.5 45l2.5 2.5 4.5-5" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Приём оплаты</h3><p>Подключаем эквайринг к сайту или боту и настраиваем чеки по закону.</p></div>
-    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="46" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 9v46" stroke="currentColor" stroke-width="2.5"/><path d="M10 20h4M10 28h4M10 36h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".4"/><rect class="bar" x="26" y="34" width="7" height="13" rx="2" fill="#9C8CFF" fill-opacity=".55"/><rect class="bar b2" x="37" y="26" width="7" height="21" rx="2" fill="#9C8CFF"/><rect class="bar b3" x="48" y="18" width="5" height="29" rx="2" fill="#FF4D6D"/></svg><h3>Система под процесс</h3><p>Личный кабинет, CRM, отчёты и роли сотрудников. Делаем по частям.</p></div>
+    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="44" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 19h54" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="14" r="1.6" fill="currentColor"/><circle cx="16.5" cy="14" r="1.6" fill="currentColor"/><circle cx="22" cy="14" r="1.6" fill="currentColor"/><g class="rise"><g transform="rotate(-18 32 37)"><path d="M16 37a16 4.5 0 0 1 32 0" fill="none" stroke="#9C8CFF" stroke-width="2"/></g><circle cx="32" cy="37" r="9" fill="#FF4D6D"/><circle cx="29" cy="34" r="2.4" fill="white" fill-opacity=".45"/><g transform="rotate(-18 32 37)"><path d="M48 37a16 4.5 0 0 1 -32 0" fill="none" stroke="#9C8CFF" stroke-width="2"/></g></g></svg><h3>Сайт или лендинг</h3><b class="pr">от 30 000 ₽</b><p>Дизайн по вашим примерам, адаптив под телефон, формы заявок. Домен и хостинг оформлены на вас.</p></div>
+    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="7" y="11" width="50" height="45" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 23h50M20 6v9M44 6v9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><g fill="currentColor" opacity=".3"><circle cx="18" cy="32" r="3"/><circle cx="32" cy="32" r="3"/><circle cx="18" cy="46" r="3"/><circle cx="32" cy="46" r="3"/><circle cx="46" cy="46" r="3"/></g><circle class="pick" cx="46" cy="32" r="6.5" fill="none" stroke="#9C8CFF" stroke-width="1.5" stroke-dasharray="2 2.5"/><circle cx="46" cy="32" r="3.6" fill="#FF4D6D"/></svg><h3>Онлайн-запись</h3><b class="pr">от 20 000 ₽</b><p>Клиент записывается сам на сайте или в мессенджере и получает напоминание. Календарь мастеров.</p></div>
+    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><path d="M32 13V7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle class="ant" cx="32" cy="5" r="3" fill="#9C8CFF"/><rect x="6" y="29" width="6" height="12" rx="3" fill="currentColor"/><rect x="52" y="29" width="6" height="12" rx="3" fill="currentColor"/><circle cx="32" cy="35" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18" y="25" width="28" height="20" rx="10" fill="#FF4D6D"/><path class="eye" d="M23 37q3.5-5 7 0M34 37q3.5-5 7 0" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><path class="spk2" d="M55 9q.8 3.4 4 4q-3.2.6-4 4q-.8-3.4-4-4q3.2-.6 4-4z" fill="#9C8CFF"/></svg><h3>ИИ-ассистент</h3><b class="pr">от 50 000 ₽</b><p>Отвечает клиентам по вашему прайсу и правилам, сложные вопросы передаёт сотруднику.</p></div>
+    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3" opacity=".35"><path d="M10 8Q12 28 32 40"/><path d="M32 6V40"/><path d="M54 8Q52 28 32 40"/></g><circle class="ld l1" r="3.5" fill="#9C8CFF"/><circle class="ld l2" r="3.5" fill="#FF4D6D"/><circle class="ld l3" r="3.5" fill="#9C8CFF"/><path d="M8 38h13l4 7h14l4-7h13v13a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Заявки в одно место</h3><b class="pr">от 5 000 ₽</b><p>Сайт, мессенджеры, Авито: все обращения приходят в CRM, таблицу или чат менеджеру.</p></div>
+    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="4" y="18" width="34" height="24" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 25h34" stroke="currentColor" stroke-width="4.5" opacity=".3"/><rect x="9" y="30" width="8" height="6" rx="1.6" fill="#FF4D6D"/><g fill="none" stroke="#9C8CFF" stroke-width="2.5" stroke-linecap="round"><path class="wv w1" d="M45 26a4.5 4.5 0 0 1 0 9"/><path class="wv w2" d="M45 21a9.5 9.5 0 0 1 0 19"/><path class="wv w3" d="M45 16a14.5 14.5 0 0 1 0 29"/></g><circle cx="35" cy="45" r="8" fill="#FF4D6D" style="stroke:var(--bg)" stroke-width="3"/><path d="M31.5 45l2.5 2.5 4.5-5" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Приём оплаты</h3><b class="pr">от 10 000 ₽</b><p>Подключаем эквайринг к сайту или боту и настраиваем чеки по закону.</p></div>
+    <div class="svc rv"><svg class="planet" aria-hidden="true" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="46" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 9v46" stroke="currentColor" stroke-width="2.5"/><path d="M10 20h4M10 28h4M10 36h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".4"/><rect class="bar" x="26" y="34" width="7" height="13" rx="2" fill="#9C8CFF" fill-opacity=".55"/><rect class="bar b2" x="37" y="26" width="7" height="21" rx="2" fill="#9C8CFF"/><rect class="bar b3" x="48" y="18" width="5" height="29" rx="2" fill="#FF4D6D"/></svg><h3>Система под процесс</h3><b class="pr">от 150 000 ₽, по этапам</b><p>Личный кабинет, CRM, отчёты и роли сотрудников. Делаем по частям.</p></div>
 
   </div>
 </div></section>
@@ -666,7 +680,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
     <div class="steps">
       <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="pad" cx="40" cy="53" rx="30" ry="4.5" stroke-width="1.4" stroke-dasharray="2 4"/><g><path class="vf" d="M31 24l9 5-9 5-9-5z"/><path d="M22 29v10l9 5 9-5V29M31 34v10"/></g><g><path class="vf" d="M49 24l9 5-9 5-9-5z"/><path d="M40 29v10l9 5 9-5V29M49 34v10"/></g><g class="mv k1"><path class="vf" d="M40 6l9 5-9 5-9-5z"/><path d="M31 11v10l9 5 9-5V11M40 16v10"/></g></svg><h3>Разбор</h3><p>Созваниваемся и смотрим, откуда приходят клиенты, где теряются заявки и что делается руками.</p></div>
       <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="pad" cx="40" cy="53" rx="30" ry="4.5" stroke-width="1.4" stroke-dasharray="2 4"/><rect class="vf" x="21" y="10" width="34" height="27" rx="3" style="fill-opacity:.08"/><path d="M21 16h34"/><circle cx="25" cy="13" r=".6" stroke-width="1.4"/><circle cx="28.5" cy="13" r=".6" stroke-width="1.4"/><rect class="dr" x="25" y="20" width="11" height="12" rx="1" stroke-width="1.6"/><path class="dr" d="M40 21h11M40 25.5h11M40 30h7" stroke-width="1.6"/><g class="mv pen"><path class="vf" d="M49 48l11-11 3 3-11 11-4 1z"/><path d="M58 39l3 3"/></g></svg><h3>Прототип</h3><p>Показываем, как будет выглядеть и работать, до основной оплаты.</p></div>
-      <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="pad" cx="40" cy="53" rx="30" ry="4.5" stroke-width="1.4" stroke-dasharray="2 4"/><g class="mv rk"><path class="fl" d="M36 41q4 9 4 11q0-2 4-11z" fill="currentColor" fill-opacity=".7" stroke="none"/><path d="M40 6q8 8 8 20v15H32V26q0-12 8-20z" fill="currentColor" fill-opacity=".12"/><circle class="vf" cx="40" cy="23" r="3.2"/><path d="M32 31l-6 6v4h6M48 31l6 6v4h-6"/></g></svg><h3>Запуск</h3><p>Делаем, подключаем к вашим сервисам и проверяем на живых заявках.</p></div>
+      <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse class="pad" cx="40" cy="53" rx="30" ry="4.5" stroke-width="1.4" stroke-dasharray="2 4"/><rect class="vf" x="18" y="18" width="44" height="24" rx="12"/><circle class="mv kn" cx="50" cy="30" r="8.5" fill="currentColor" stroke="none"/><path d="M24 30h8"/></svg><h3>Запуск</h3><p>Делаем, подключаем к вашим сервисам и проверяем на живых заявках.</p></div>
       <div class="step rv"><svg class="ic" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="satFront"><rect x="0" y="30" width="80" height="40"/></clipPath></defs><g transform="translate(0 9)"><g transform="rotate(-14 40 30)"><path d="M13 30a27 11 0 0 1 54 0" stroke-width="1.4" stroke-dasharray="2 4" class="pad"/><g class="sat"><g transform="scale(.82)"><rect x="-3" y="-3" width="6" height="6" rx="1" style="fill:var(--bg)"/><path d="M-3 0h-2.5M3 0h2.5" stroke-width="1.4"/><rect class="vf" x="-11.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><rect class="vf" x="5.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><path d="M0-3v-4" stroke-width="1.4"/><circle class="bl" cx="0" cy="-8.4" r="1.7" fill="currentColor" stroke="none"/></g></g></g><circle cx="40" cy="30" r="10.6" style="fill:var(--bg)" stroke="none"/><circle class="vf" cx="40" cy="30" r="10"/><path d="M32.5 26.5q7.5 3 15 0M31 32q9 3 18 0" stroke-width="1.3" opacity=".55"/><g transform="rotate(-14 40 30)"><path d="M67 30a27 11 0 0 1 -54 0" stroke-width="1.4" stroke-dasharray="2 4" class="pad"/><g clip-path="url(#satFront)"><g class="sat"><g transform="scale(.82)"><rect x="-3" y="-3" width="6" height="6" rx="1" style="fill:var(--bg)"/><path d="M-3 0h-2.5M3 0h2.5" stroke-width="1.4"/><rect class="vf" x="-11.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><rect class="vf" x="5.5" y="-2.6" width="6" height="5.2" rx=".6" stroke-width="1.4"/><path d="M0-3v-4" stroke-width="1.4"/><circle class="bl" cx="0" cy="-8.4" r="1.7" fill="currentColor" stroke="none"/></g></g></g></g></g></svg><h3>Поддержка</h3><p>Правки, обновления, следим, чтобы всё работало.</p></div>
     </div>
   </div>
@@ -674,9 +688,9 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 
 <section id="sites"><div class="wrap">
   <h2 class="rv" id="wkh">Примеры сайтов для разных отраслей</h2>
+  <p class="wnote rv">Это концепты: так может выглядеть сайт в вашей нише. Все открываются и работают.</p>
   <div class="wrow rv"><div class="wsw" id="wsw" role="tablist"><button class="on" role="tab" aria-selected="true" data-p="wk" data-h="Примеры сайтов для разных отраслей">Сайты</button><button role="tab" aria-selected="false" data-p="ap" data-h="Приложения, которые можно потрогать">Приложения</button></div><div class="wnav" id="wnav"><button type="button" class="wnb" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="wnb" data-d="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <div class="wk" id="wk">
-    <a class="wc rv" style="--sbl:#0B0A14;--sbn:#0B0A14;--stl:#fff" href="https://sinaps.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>sinaps-ai.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-l.webp"><img class="wl" src="img/works/sinaps-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-n.webp"><img class="wn" src="img/works/sinaps-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Синапс</b><small>ИИ-агентство</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>3D-сцена</span><span>Ответ из частиц</span></div></a>
     <a class="wc rv" style="--sbl:#2D3637;--sbn:#110D0C;--stl:#fff" href="https://golden-hour.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>goldenhour.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-l.webp"><img class="wl" src="img/works/golden-hour-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/golden-hour-m-n.webp"><img class="wn" src="img/works/golden-hour-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Golden Hour</b><small>Онлайн-школа</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Оплата онлайн</span><span>Личный кабинет</span></div></a>
     <a class="wc rv" style="--sbl:#F0F0F0;--sbn:#151515;--stl:#111" href="https://fundament.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>fundament-spb.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/otves-m-l.webp"><img class="wl" src="img/works/otves-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/otves-m-n.webp"><img class="wn" src="img/works/otves-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Фундамент</b><small>Ремонт квартир</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Калькулятор сметы</span><span>До и после</span></div></a>
     <a class="wc rv" style="--sbl:#E2E1DD;--sbn:#0E0E0E;--stl:#111" href="https://shtrih.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>shtrih.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-l.webp"><img class="wl" src="img/works/shtrih-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/shtrih-m-n.webp"><img class="wn" src="img/works/shtrih-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Штрих</b><small>Тату-студия</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Примерка тату на фото</span><span>Книга эскизов</span></div></a>
@@ -685,6 +699,7 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
     <a class="wc rv" style="--sbl:#FFFFFF;--sbn:#0C1310;--stl:#111" href="https://32.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>dental32.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/32-m-l.webp"><img class="wl" src="img/works/32-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/32-m-n.webp"><img class="wn" src="img/works/32-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Стоматология 32</b><small>Клиника</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>ИИ-консультант</span><span>Запись к врачу</span></div></a>
     <a class="wc rv" style="--sbl:#F3F1ED;--sbn:#0C0E12;--stl:#111" href="https://pit-stop.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>pitstop-service.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-l.webp"><img class="wl" src="img/works/pit-stop-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/pit-stop-m-n.webp"><img class="wn" src="img/works/pit-stop-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Pit Stop</b><small>Автосервис</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Онлайн-запись</span><span>Статус ремонта</span></div></a>
     <a class="wc rv" style="--sbl:#ECE8DC;--sbn:#0F0F0F;--stl:#111" href="https://brew-go.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>brewgo.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-l.webp"><img class="wl" src="img/works/brew-go-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/brew-go-m-n.webp"><img class="wn" src="img/works/brew-go-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Brew & Go</b><small>Кофейня навынос</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Заказ заранее</span><span>Оплата онлайн</span></div></a>
+    <a class="wc rv" style="--sbl:#0B0A14;--sbn:#0B0A14;--stl:#fff" href="https://sinaps.kodmos.net/" target="_blank" rel="noopener"><div class="wf"><b class="ge gl"></b><b class="ge gr"></b><div class="wb"><i></i><i></i><i></i><span>sinaps-ai.ru</span></div><div class="wv"><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-l.webp"><img class="wl" src="img/works/sinaps-d-l.webp" alt="" loading="lazy" decoding="async"></picture><picture><source media="(max-width:700px)" srcset="img/works/sinaps-m-n.webp"><img class="wn" src="img/works/sinaps-d-n.webp" alt="" loading="lazy" decoding="async"></picture></div></div><div class="wt"><div><b>Синапс</b><small>ИИ-агентство</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="wg"><span>Подбор решения</span><span>Примеры автоматизации</span></div></a>
   </div>
   <div class="ap" id="ap" hidden>
     <article class="apc" data-src="apps/balance/" data-name="Баланс">
@@ -852,23 +867,23 @@ html.light .apf{box-shadow:0 0 0 1px rgba(18,19,28,.1),0 50px 100px -40px rgba(8
 </div></section>
 
 <section><div class="wrap">
-  <p class="manifest" id="mf">Домен, хостинг и платёжка оформляются <c>на вас</c>, доступы у вас. Цену и объём согласуем <c>до начала работы</c>. Сначала делаем то, что проще и быстрее всего окупится, остальное потом.</p>
+  <ul class="pledge rv"><li><b>Всё оформлено на вас.</b> Домен, хостинг и платёжка ваши, доступы у вас.</li><li><b>Цена до начала работы.</b> Объём и стоимость согласуем заранее.</li><li><b>Сначала то, что окупится.</b> Начинаем с самого простого и быстрого, остальное потом.</li></ul>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
   <div class="ct">
   <h2 class="rv">Связаться</h2>
   <p class="rv">Опишите задачу в паре предложений. Ответим, что можно сделать и как, обычно в течение дня.</p>
-  <div class="cta rv"><a class="btn" href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener">Написать в Telegram</a></div>
-  <div class="chans rv"><a href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/kodmos.studio/" target="_blank" rel="noopener">Instagram</a><a href="mailto:help@kodmos.net">help@kodmos.net</a></div>
+  <div class="cta rv"><a class="btn" href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="tgi"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4Z" fill="currentColor"/></svg>Написать в Telegram</a></div>
+  <div class="chans rv"><a href="https://t.me/kodmoshelpBot" target="_blank" rel="noopener">Telegram</a><a href="mailto:help@kodmos.net">help@kodmos.net</a></div>
   </div>
   <div class="kc rv" id="kc">
-    <div class="kc-h"><i class="kc-av"><svg aria-hidden="true"><use href="#eclav"/></svg></i><div><b>Kodmos</b><small>быстрые ответы на частые вопросы</small></div><span class="kc-on">автоответ</span></div>
+    <div class="kc-h"><i class="kc-av"><svg aria-hidden="true"><use href="#eclav"/></svg></i><div><b>Kodmos</b><small>быстрые ответы на частые вопросы</small></div></div>
     <div id="out" aria-live="polite"></div>
     <div class="kc-q"><button type="button" data-c="что">Что вы делаете?</button><button type="button" data-c="цена">Сколько стоит?</button><button type="button" data-c="как">Как проходит работа?</button><button type="button" data-c="связь">Как связаться?</button></div>
     <div class="kc-in"><input id="cmd" autocomplete="off" placeholder="Напишите вопрос" aria-label="Вопрос"><button id="send" type="button" aria-label="Отправить"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
-</div><div class="horizon" id="hz"></div></section>
+</div></section>
 </main>
 
 <footer><div class="wrap"><a class="logo" href="#" aria-label="Kodmos" style="font-size:17px"><svg viewBox="0 0 24 64" aria-hidden="true"><path d="M19 16 6 32l13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>k<span class="o">o</span>dmos<svg viewBox="0 0 24 64" aria-hidden="true"><path d="M5 16l13 16-13 16" fill="none" stroke="url(#lgg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span>© 2026</span></div></footer>
@@ -893,7 +908,7 @@ addEventListener('mousemove',e=>{tmx=e.clientX/W-.5;tmy=e.clientY/H-.5});
 function frame(t){
   mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;sy=scrollY;
   const LT=document.documentElement.classList.contains('light');
-  cx.clearRect(0,0,W,H);
+  cx.clearRect(0,0,W,H);cv.style.opacity=Math.max(0,1-sy/(H*.8))*.45;if(sy>H){requestAnimationFrame(frame);return}
   for(const s of stars){
     const px=s.x-mx*60*s.z,py=((s.y-sy*(.08+s.z*.35)-my*60*s.z)%(H*3)+H*3)%(H*3);
     if(py>H)continue;
@@ -969,7 +984,7 @@ function splitWords(el){[...el.childNodes].forEach(n=>{if(n.nodeType===3){const 
 splitWords(h);
 
 // бегущая строка: удвоить
-const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
+const mq=document.getElementById('mq');if(mq)mq.innerHTML+=mq.innerHTML;
 
 // появление при прокрутке
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -60px 0px'});
@@ -988,8 +1003,8 @@ function fplace(){const br=fsvg.getBoundingClientRect(),w=br.width,hh=br.height;
 fplace();
 // манифест по словам
 const mf=document.getElementById('mf');
-mf.innerHTML=mf.innerHTML.replace(/<c>(.*?)<\/c>/g,(m,t)=>t.split(' ').map(w=>'\u0001'+w).join(' ')).split(' ').map(w=>w.startsWith('\u0001')?`<span class="c">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ');
-const mw=[...mf.querySelectorAll('span')];
+if(mf)mf.innerHTML=mf.innerHTML.replace(/<c>(.*?)<\/c>/g,(m,t)=>t.split(' ').map(w=>'\u0001'+w).join(' ')).split(' ').map(w=>w.startsWith('\u0001')?`<span class="c">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ');
+const mw=mf?[...mf.querySelectorAll('span')]:[];
 const sts=[...document.querySelectorAll('.step')];
 const hz=document.getElementById('hz'),ct=document.getElementById('contact'),nav=document.getElementById('nav');
 function onScroll(){
@@ -999,10 +1014,10 @@ function onScroll(){
   if(!fln.getAttribute('d'))fplace();if(fln.getAttribute('d')){const pt=fln.getPointAtLength(L*p);
   fdot.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);}
   sts.forEach(s=>{const b=s.querySelector('.ic').getBoundingClientRect();s.classList.toggle('on',b.top+b.height/2<innerHeight*.72)});
-  const mr=mf.getBoundingClientRect();let q=(innerHeight*.85-mr.top)/(mr.height+innerHeight*.35);q=Math.max(0,Math.min(1,q));
-  const k=Math.floor(q*mw.length);mw.forEach((w,i)=>w.classList.toggle('on',i<k));
+  if(mf){const mr=mf.getBoundingClientRect();let q=(innerHeight*.85-mr.top)/(mr.height+innerHeight*.35);q=Math.max(0,Math.min(1,q));
+  const k=Math.floor(q*mw.length);mw.forEach((w,i)=>w.classList.toggle('on',i<k));}
   const cr=ct.getBoundingClientRect();let c=1-(cr.top/innerHeight);c=Math.max(0,Math.min(1,c));
-  hz.style.transform=`translateY(${(1-c)*320}px)`;
+  if(hz)hz.style.transform=`translateY(${(1-c)*320}px)`;
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{fplace();onScroll()});addEventListener('load',()=>{fplace();onScroll()});onScroll();
 // примеры: живые макеты
@@ -1073,8 +1088,7 @@ cmd.addEventListener('keydown',e=>{if(e.key==='Enter'){ask(cmd.value);cmd.value=
 document.getElementById('send').onclick=()=>{ask(cmd.value);cmd.value='';cmd.focus()};
 document.querySelectorAll('#contact .cta a[href="#"],#contact .chans a[href="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();kc.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});setTimeout(()=>cmd.focus({preventScroll:true}),RM?0:500)});
 kc.querySelectorAll('.kc-q button').forEach(b=>b.onclick=()=>ask(LB[b.dataset.c],b.dataset.c));
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
-  setTimeout(()=>{bot('Привет! Это Kodmos.',600);bot('Делаем сайты, онлайн-запись и ботов для бизнеса. Спросите что угодно или выберите вопрос ниже.')},RM?0:500)},{threshold:.4}).observe(kc);
+bub('b','Здравствуйте! Это Kodmos.');bub('b','Делаем сайты, онлайн-запись и ботов для бизнеса. Спросите что угодно или выберите вопрос ниже.');
 })();
 // варп на входе
 (function(){const c=document.getElementById('warp'),B=document.body;if(RM){c.remove();return}
